@@ -12,12 +12,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ({ className, variant = 'primary', size = 'md', isLoading, children, ...props }, ref) => {
 
         const variants = {
-            // Primario NEFTALÍ: verde oscuro + texto blanco; hover verde profundo.
-            // Nunca botón terracota, dorado ni degradado.
-            primary: "bg-[var(--color-brand-600)] text-white hover:bg-[var(--color-brand-700)] shadow-lg shadow-[#14532D]/20 border border-transparent",
-            secondary: "bg-[#EFE7D8] text-[var(--color-brand-700)] hover:bg-[#E9E2D3] font-semibold border border-transparent",
-            outline: "bg-transparent border border-gray-200 text-[var(--color-text-main)] hover:border-[var(--color-brand-500)] hover:text-[var(--color-brand-600)]",
-            ghost: "bg-transparent text-[var(--color-text-muted)] hover:text-[var(--color-brand-600)] hover:bg-[var(--color-brand-50)]"
+            primary: "bg-[#38BDF8] text-[#090A0F] hover:bg-[#7DD3FC] font-semibold shadow-lg shadow-[#38BDF8]/15 border border-transparent",
+            secondary: "bg-[#111622] text-[#F8FAFC] hover:bg-[#1A2334] font-semibold border border-white/15",
+            outline: "bg-transparent border border-white/20 text-[#E2E8F0] hover:border-[#38BDF8]/60 hover:text-[#7DD3FC]",
+            ghost: "bg-transparent text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/5"
         };
 
         const sizes = {

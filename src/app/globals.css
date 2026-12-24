@@ -2,79 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Conética Educativa — Sistema visual NEFTALÍ (dibujado a mano).
-   Antes: "Editorial Academic" azul marino/cobalto + esmeralda.
-   Ahora: fondo crema, verde oscuro, terracota; tinta suelta + acuarela.
-   Las ilustraciones del sistema viven en public/images/ (pendiente de
-   sustitución por las ilustraciones NEFTALÍ compartidas). */
+/* PRAXOS · MENTORALIS — Conética Educativa (tema oscuro unificado). */
 
 :root {
-  /* NEFTALÍ — paleta exacta (SISTEMA-VISUAL.md §1 y §7). */
-  --neftali-cream: #f5f1ea;
-  --neftali-cream-paper: #fbf8f1;
-  --neftali-cream-deep: #efe7d8;
-  --neftali-green: #14532d;
-  --neftali-green-deep: #0e3b20;
-  --neftali-green-mid: #2e6b45;
-  --neftali-terracotta: #c96f4a;
-  --neftali-terracotta-deep: #a8542f;
-  --neftali-ochre: #d9a441;
-  --neftali-sage: #8aa899;
-  --neftali-slate-blue: #6b8cae;
-  --neftali-ink: #2b2b26;
+  --neftali-cream: #090a0f;
+  --neftali-cream-paper: #111622;
+  --neftali-cream-deep: #161d2c;
+  --neftali-green: #38bdf8;
+  --neftali-green-deep: #0ea5e9;
+  --neftali-green-mid: #7dd3fc;
+  --neftali-terracotta: #38bdf8;
+  --neftali-terracotta-deep: #0ea5e9;
+  --neftali-ochre: #38bdf8;
+  --neftali-sage: #64748b;
+  --neftali-slate-blue: #38bdf8;
+  --neftali-ink: #f8fafc;
 
-  /* Verde oscuro NEFTALÍ (antes azul #2563eb…) */
-  --color-brand-50: #f5f1ea;
-  --color-brand-100: #e9e2d3;
-  --color-brand-200: #d8cdb2;
-  --color-brand-300: #b7a67e;
-  --color-brand-400: #2e6b45;
-  --color-brand-500: #14532d;
-  --color-brand-600: #14532d;
-  --color-brand-700: #0e3b20;
-  --color-brand-800: #0b2e19;
-  --color-brand-900: #082412;
-  --color-brand-500-rgb: 20, 83, 45;
+  /* Acento Praxos cian hielo / cobalto */
+  --color-brand-50: #090a0f;
+  --color-brand-100: #111622;
+  --color-brand-200: #1a2334;
+  --color-brand-300: #293548;
+  --color-brand-400: #7dd3fc;
+  --color-brand-500: #38bdf8;
+  --color-brand-600: #38bdf8;
+  --color-brand-700: #7dd3fc;
+  --color-brand-800: #e0f2fe;
+  --color-brand-900: #f8fafc;
+  --color-brand-500-rgb: 56, 189, 248;
 
-  /* Terracota NEFTALÍ (antes esmeralda #10b981…). Solo acento. */
-  --color-accent-50: #fbf0e9;
-  --color-accent-100: #f6ddcc;
-  --color-accent-200: #edbc9c;
-  --color-accent-300: #de8f5f;
-  --color-accent-400: #c96f4a;
-  --color-accent-500: #c96f4a;
-  --color-accent-600: #a8542f;
-  --color-accent-700: #83391b;
-  --color-accent-800: #6b2f18;
-  --color-accent-900: #552614;
+  /* Acento técnico secundario */
+  --color-accent-50: rgba(56, 189, 248, 0.1);
+  --color-accent-100: rgba(56, 189, 248, 0.16);
+  --color-accent-200: rgba(56, 189, 248, 0.28);
+  --color-accent-300: #7dd3fc;
+  --color-accent-400: #38bdf8;
+  --color-accent-500: #38bdf8;
+  --color-accent-600: #7dd3fc;
+  --color-accent-700: #bae6fd;
+  --color-accent-800: #e0f2fe;
+  --color-accent-900: #f0f9ff;
 
-  /* Superficies crema y texto (antes slate/blanco frío) */
-  --color-surface-50: #f5f1ea;
-  --color-surface-100: #fbf8f1;
-  --color-surface-200: #efe7d8;
-  --color-surface-300: #d8cdb2;
-  --color-text-main: #14532d;
-  --color-text-muted: #2e6b45;
+  /* Superficies oscuras obsidiana y texto accesible */
+  --color-surface-50: #090a0f;
+  --color-surface-100: #111622;
+  --color-surface-200: #161d2c;
+  --color-surface-300: rgba(255, 255, 255, 0.14);
+  --color-text-main: #f8fafc;
+  --color-text-muted: #94a3b8;
 
-  /* Tipografía — pila de sistema, sin fuente web externa. */
   --font-primary: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-heading: var(--font-jakarta), var(--font-inter), sans-serif;
 
-  /* Sombras suaves, cálidas */
-  --shadow-sm: 0 1px 2px 0 rgba(28, 43, 31, 0.06);
-  --shadow-md: 0 6px 16px -4px rgba(28, 43, 31, 0.10);
-  --shadow-lg: 0 16px 32px -8px rgba(28, 43, 31, 0.14);
-  --shadow-xl: 0 24px 48px -12px rgba(28, 43, 31, 0.18);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 36px -8px rgba(0, 0, 0, 0.55);
+  --shadow-xl: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-primary);
   color: var(--color-text-main);
-  background-color: var(--color-surface-50);
+  background-color: #090a0f;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% -10%, rgba(29, 78, 216, 0.16), transparent 60%),
+    radial-gradient(ellipse 65% 40% at 85% 0%, rgba(56, 189, 248, 0.09), transparent 55%);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -90,32 +87,27 @@ h6 {
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.02em;
+  color: #f8fafc;
 }
 
-/* Superficies y utilidades de marca.
-   Regla NEFTALÍ: fondo siempre crema; verde oscuro para texto y acción;
-   terracota solo como acento. Sin degradados, sin dorado. */
 .glass-effect {
-  background: rgba(245, 241, 234, 0.92);
+  background: rgba(9, 10, 15, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(20, 83, 45, 0.14);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
 }
 
-/* Antes degradado azul; ahora verde oscuro sólido (sin degradados).
-   Se conserva el nombre porque lo usan el logo, 404 y tarjetas
-   pequeñas. Las secciones principales usan fondo crema, no esta clase. */
 .gradient-brand {
-  background: #14532d;
+  background: linear-gradient(135deg, #1d4ed8 0%, #38bdf8 100%);
 }
 
 .gradient-accent {
-  background: #c96f4a;
+  background: #38bdf8;
 }
 
 .surface-card {
-  background: #fbf8f1;
-  border: 1.5px solid rgba(20, 83, 45, 0.22);
+  background: #111622;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   box-shadow: var(--shadow-sm);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
@@ -123,20 +115,18 @@ h6 {
 
 .surface-card:hover {
   box-shadow: var(--shadow-md);
-  border-color: rgba(20, 83, 45, 0.45);
+  border-color: rgba(56, 189, 248, 0.45);
 }
 
-/* Tarjeta NEFTALÍ: crema papel, borde verde oscuro 2 px, radio 12 px. */
 .sketch-card {
-  background: #fbf8f1;
-  border: 2px solid #14532d;
+  background: #111622;
+  border: 1px solid rgba(56, 189, 248, 0.3);
   border-radius: 12px;
-  box-shadow: 3px 4px 0 rgba(20, 83, 45, 0.12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
-/* Subrayado ondulado a mano para destacar una palabra del titular. */
 .sketch-underline {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='9' viewBox='0 0 120 9'%3E%3Cpath d='M2 6 Q 12 2 24 5 T 46 5 T 68 5 T 90 5 T 118 5' fill='none' stroke='%23C96F4A' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='9' viewBox='0 0 120 9'%3E%3Cpath d='M2 6 Q 12 2 24 5 T 46 5 T 68 5 T 90 5 T 118 5' fill='none' stroke='%2338BDF8' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 100% 0.45em;
@@ -159,11 +149,11 @@ h6 {
 }
 
 *:focus-visible {
-  outline: 2px solid var(--color-brand-500);
+  outline: 2px solid #38bdf8;
   outline-offset: 2px;
 }
 
 ::selection {
-  background-color: var(--color-accent-500);
-  color: #ffffff;
+  background-color: #38bdf8;
+  color: #090a0f;
 }

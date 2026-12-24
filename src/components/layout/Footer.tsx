@@ -4,21 +4,24 @@ import { NEFTALI_CAL_COM_URL, NEFTALI_SESSION } from "@/lib/neftali";
 
 export function Footer() {
     return (
-        <footer className="bg-[#EFE7D8] text-[#14532D] border-t-[3px] border-[#14532D]">
+        <footer className="bg-[#090A0F] text-[#E2E8F0] border-t border-white/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
                     {/* Brand */}
                     <div className="md:col-span-1 space-y-4">
                         <Link href="/" className="flex items-center gap-2.5">
-                            <div className="w-9 h-9 rounded-xl bg-[#FBF8F1] border-2 border-[#14532D] flex items-center justify-center">
-                                <Compass size={20} className="text-[var(--color-brand-600)]" />
+                            <div className="w-9 h-9 rounded-xl bg-[#111622] border border-[#38BDF8]/40 flex items-center justify-center">
+                                <Compass size={20} className="text-[#38BDF8]" />
                             </div>
-                            <span className="font-bold text-lg text-[var(--color-brand-900)]">Conética Educativa</span>
+                            <div className="leading-tight">
+                                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">PRAXOS · MENTORALIS</span>
+                                <span className="font-bold text-base text-[#F8FAFC]">Conética Educativa</span>
+                            </div>
                         </Link>
-                        <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
+                        <p className="text-sm text-[#94A3B8] leading-relaxed">
                             Pensamiento aplicado a la vida real: estudio, vocación y decisiones.
                         </p>
-                        <div className="inline-flex items-center gap-2 text-xs text-[#14532D] bg-[#FBF8F1] border border-[#14532D] px-3 py-1.5 rounded-lg">
+                        <div className="inline-flex items-center gap-2 text-xs text-[#7DD3FC] bg-[#111622] border border-[#38BDF8]/30 px-3 py-1.5 rounded-lg">
                             <ShieldCheck size={14} />
                             <span>Servicio educativo (no clínico)</span>
                         </div>
@@ -85,21 +88,25 @@ export function Footer() {
                 </div>
 
                 {/* Consultoría filosófica NEFTALÍ */}
-                <div className="mt-12 pt-8 border-t border-[#14532D]/20 text-center">
-                    <p className="text-sm font-bold text-[var(--color-brand-900)]">
+                <div className="mt-12 pt-8 border-t border-white/10 text-center">
+                    <p className="text-sm font-bold text-[#F8FAFC]">
                         Consultoría filosófica NEFTALÍ · {NEFTALI_SESSION.name}
                     </p>
-                    <p className="text-sm text-[var(--color-text-muted)] mt-1">
+                    <p className="text-sm text-[#94A3B8] mt-1">
                         {NEFTALI_SESSION.duration}, {NEFTALI_SESSION.priceLabel} {NEFTALI_SESSION.priceNote.toLowerCase()}. {NEFTALI_SESSION.cancellation}. {NEFTALI_SESSION.notTherapy}. {NEFTALI_SESSION.credentials}.{" "}
-                        <a href={NEFTALI_CAL_COM_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--color-brand-700)] underline underline-offset-2">
+                        <a href={NEFTALI_CAL_COM_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#7DD3FC] underline underline-offset-2">
                             Agendar sesión
                         </a>
                     </p>
                 </div>
 
-                <div className="mt-8 pt-8 border-t border-[#14532D]/20 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[var(--color-text-muted)]">
-                    <p>© {new Date().getFullYear()} Conética Educativa. Todos los derechos reservados.</p>
-                    <p>Metodología alineada a guías de CENEVAL EXANI-II y SEP.</p>
+                <div className="mt-8 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#94A3B8]">
+                    <p>© {new Date().getFullYear()} PRAXOS · MENTORALIS — Conética Educativa. Todos los derechos reservados.</p>
+                    <div className="flex flex-wrap items-center gap-4">
+                        <a href="https://praxos.com.mx" target="_blank" rel="noopener noreferrer" className="text-[#7DD3FC] hover:underline">praxos.com.mx</a>
+                        <a href="https://lab.praxos.com.mx" target="_blank" rel="noopener noreferrer" className="text-[#7DD3FC] hover:underline">lab.praxos.com.mx</a>
+                        <span>Guías CENEVAL EXANI-II y SEP.</span>
+                    </div>
                 </div>
             </div>
         </footer>

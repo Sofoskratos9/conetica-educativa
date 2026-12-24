@@ -34,15 +34,15 @@ export function Navbar() {
                 <div className="flex items-center justify-between h-16">
                     {/* Brand */}
                     <Link href="/" className="flex items-center gap-2.5 group">
-                        <div className="w-9 h-9 rounded-xl gradient-brand text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                            <Compass size={20} className="text-[#F6DDCC]" />
+                        <div className="w-9 h-9 rounded-xl gradient-brand text-[#090A0F] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                            <Compass size={20} className="text-[#090A0F]" />
                         </div>
-                        <div className="leading-none">
-                            <span className="font-bold text-lg text-[var(--color-brand-900)] tracking-tight">
-                                Conética
+                        <div className="leading-tight">
+                            <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">
+                                PRAXOS · MENTORALIS
                             </span>
-                            <span className="hidden sm:inline font-medium text-sm text-[var(--color-accent-600)] ml-1">
-                                Educativa™
+                            <span className="font-bold text-base text-[#F8FAFC] tracking-tight">
+                                Conética Educativa
                             </span>
                         </div>
                     </Link>
@@ -58,14 +58,30 @@ export function Navbar() {
                                     className={clsx(
                                         "px-3.5 py-2 rounded-lg text-sm font-medium transition-colors",
                                         active
-                                            ? "bg-[var(--color-brand-50)] text-[var(--color-brand-600)]"
-                                            : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/70"
+                                            ? "bg-[#38BDF8]/15 text-[#7DD3FC] border border-[#38BDF8]/35"
+                                            : "text-slate-300 hover:text-white hover:bg-white/5"
                                     )}
                                 >
                                     {link.label}
                                 </Link>
                             );
                         })}
+                        <a
+                            href="https://praxos.com.mx"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="ml-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-[#7DD3FC] hover:bg-white/5 transition-colors"
+                        >
+                            ← Praxos
+                        </a>
+                        <a
+                            href="https://lab.praxos.com.mx"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-[#7DD3FC] hover:bg-white/5 transition-colors"
+                        >
+                            Lab I+D
+                        </a>
                     </nav>
 
                     {/* Actions */}
@@ -89,7 +105,7 @@ export function Navbar() {
                             <>
                                 <Link
                                     href="/auth/login"
-                                    className="px-3.5 py-2 text-sm font-medium text-slate-700 hover:text-[var(--color-brand-600)] transition-colors"
+                                    className="px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-[#7DD3FC] transition-colors"
                                 >
                                     Iniciar Sesión
                                 </Link>
@@ -107,7 +123,7 @@ export function Navbar() {
                     <button
                         type="button"
                         onClick={() => setMobileOpen(!mobileOpen)}
-                        className="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+                        className="md:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10"
                         aria-label="Abrir menú de navegación"
                     >
                         {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -117,17 +133,36 @@ export function Navbar() {
 
             {/* Mobile drawer */}
             {mobileOpen && (
-                <div className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-lg">
+                <div className="md:hidden bg-[#111622] border-t border-white/10 px-4 py-4 space-y-2 shadow-lg">
                     {NAV_LINKS.map((link) => (
                         <Link
                             key={link.href}
                             href={link.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50"
+                            className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5"
                         >
                             {link.label}
                         </Link>
                     ))}
+                    <div className="flex gap-2 px-3 py-1">
+                        <a
+                            href="https://praxos.com.mx"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-medium text-[#7DD3FC] hover:underline"
+                        >
+                            ← praxos.com.mx
+                        </a>
+                        <span className="text-slate-600">·</span>
+                        <a
+                            href="https://lab.praxos.com.mx"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-medium text-[#7DD3FC] hover:underline"
+                        >
+                            lab.praxos.com.mx
+                        </a>
+                    </div>
                     <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
                         <a
                             href="https://cal.com/miguel-neftali-lopez-wnkrwr/consultoria"

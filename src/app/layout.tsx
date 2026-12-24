@@ -23,11 +23,11 @@ const SITE_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Conética Educativa | Pensamiento aplicado a la vida real",
-    template: "%s | Conética Educativa",
+    default: "PRAXOS · MENTORALIS — Conética Educativa",
+    template: "%s | PRAXOS · MENTORALIS",
   },
   description:
-    "Pensamiento aplicado a la vida real: diagnóstico académico, preparación EXANI-II UAA, orientación vocacional y consultoría filosófica NEFTALÍ para estudiantes, padres y escuelas en Aguascalientes y en línea.",
+    "PRAXOS · MENTORALIS — Conética Educativa: diagnóstico académico, preparación EXANI-II UAA, orientación vocacional y acompañamiento formativo con rigor conceptual.",
   keywords: [
     "Conética Educativa",
     "EXANI-II",
@@ -42,8 +42,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_MX",
     url: SITE_URL,
-    siteName: "Conética Educativa",
-    title: "Conética Educativa | Pensamiento aplicado a la vida real",
+    siteName: "PRAXOS · MENTORALIS — Conética Educativa",
+    title: "PRAXOS · MENTORALIS — Conética Educativa",
     description:
       "Diagnóstico académico, simuladores EXANI-II, orientación vocacional y consultoría filosófica NEFTALÍ para estudiantes, familias y escuelas.",
     images: [
@@ -70,8 +70,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={`${inter.variable} ${jakarta.variable}`}>
-      <body className="antialiased bg-[var(--color-surface-50)] text-[var(--color-text-main)]">
+    <html lang="es" className={`${inter.variable} ${jakarta.variable} dark`}>
+      <body className="antialiased bg-[#090A0F] text-[#F8FAFC]">
         <SiteChrome>{children}</SiteChrome>
         <WhatsAppButton
           variant="floating"
