@@ -72,7 +72,7 @@ export function Navbar() {
                             rel="noopener noreferrer"
                             className="ml-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-[#7DD3FC] hover:bg-white/5 transition-colors"
                         >
-                            ← Praxos
+                            ← praxos.com.mx
                         </a>
                         <a
                             href="https://lab.praxos.com.mx"
