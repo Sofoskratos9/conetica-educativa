@@ -133,6 +133,26 @@ h6 {
   padding-bottom: 0.12em;
 }
 
+/* Un mismo sistema de contraste para tarjetas, precios y formularios. */
+body :is(.text-slate-900,.text-slate-800,.text-gray-900,.text-gray-800,.text-zinc-900){color:#f8fafc}
+body :is(.text-slate-700,.text-slate-600,.text-slate-500,.text-gray-700,.text-gray-600,.text-gray-500,.text-slate-400,.text-gray-400){color:#cad7e7}
+body :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-slate-100,.bg-gray-100,[class~="bg-[#FBF8F1]"],[class~="bg-[#EFE7D8]"]){background-color:#151e2d;color:#edf4fd;border-color:#40506a}
+body :is(.surface-card,.sketch-card,.bg-white) :is(.text-slate-900,.text-slate-800,.text-gray-900){color:#f8fafc}
+body :is([class~="text-[#14532D]"],[class~="text-[#2E6B45]"],.text-blue-600,.text-indigo-600,.text-green-700){color:#8cdaff}
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){background:#101a2a;color:#f4f9ff;border-color:#546780;color-scheme:dark}
+body :is(input,textarea)::placeholder{color:#afc1d6;opacity:1}
+body :is([class~="bg-[var(--color-brand-600)]"],[class~="bg-[#38BDF8]"],.bg-sky-300){color:#061625}
+body :is(.bg-red-50,.bg-amber-50,.bg-blue-50,.bg-green-50,.bg-emerald-50,.bg-indigo-50,.bg-purple-50){background-color:#192a3e;border-color:#40506a;color:#eff6ff}
+body :is(.bg-red-50,.bg-amber-50,.bg-blue-50,.bg-green-50,.bg-emerald-50,.bg-indigo-50,.bg-purple-50) :is(p,span,div,li,h3,strong){color:#eff6ff}
+body :is(.hover\:text-slate-900,.hover\:text-gray-900):hover{color:white}
+body :is(.hover\:bg-slate-50,.hover\:bg-gray-50,.hover\:bg-slate-100,.hover\:bg-gray-100):hover{background-color:#253751}
+body :is(a,button,input,select,textarea):focus-visible{outline:3px solid #8edcff;outline-offset:4px}
+body :is(.surface-card,.sketch-card) :is(p,li){line-height:1.65}
+body :is(.surface-card,.sketch-card) .text-4xl{color:#a4e3ff;font-variant-numeric:tabular-nums}
+body .px-access{max-width:880px;margin:0 auto 28px;padding:20px 24px;color:#e6f1ff;background:#15243b;border-radius:12px;border-left:4px solid #7dd3fc;line-height:1.7}
+body .px-access strong{color:#9ee2ff}
+body .px-access a{color:#a2e6ff;text-decoration:underline}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
