@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { EXANI_QUESTIONS, type ExaniArea, type ExaniQuestion } from "@/lib/exani-data";
+import type { ExaniArea, ExaniQuestion } from "@/lib/exani-data";
 import { Button } from "@/components/ui/Button";
 import {
     GraduationCap,
@@ -27,6 +27,7 @@ const AREAS: ExaniArea[] = [
 ];
 
 export default function AdminQuestionsPage() {
+    const [EXANI_QUESTIONS,setBase]=useState<ExaniQuestion[]>([]);
     const [customQuestions, setCustomQuestions] = useState<CustomQuestionRecord[]>([]);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -54,6 +55,11 @@ export default function AdminQuestionsPage() {
                 setErrorMessage(data.error || "No se pudo cargar el banco de reactivos.");
                 return;
             }
+            const base=await fetch('/api/questions',{cache:'no-store'});
+            if(!base.ok)throw Error('Banco no disponible');
+            const result=await base.json();
+            if(result.preview||!Array.isArray(result.questions))throw Error('Acceso no disponible');
+            setBase(result.questions.filter((q:ExaniQuestion)=>q.source!=='custom'));
             setCustomQuestions(data.customQuestions || []);
         } catch {
             setErrorMessage("Error de conexión al consultar el banco EXANI-II.");
