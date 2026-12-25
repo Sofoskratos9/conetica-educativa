@@ -26,13 +26,17 @@ export default function PricingPage() {
                     </p>
                 </div>
 
+                <div className="px-access">
+                    <strong>Crear tu cuenta no genera un cobro.</strong> Como estudiante entras a tu panel de diagnóstico y estudio. Las familias tienen un panel aparte. Premium requiere contratar el plan por separado.
+                    {" "}<Link href="/#ruta">Probar una semana sin registrarme</Link> · <Link href="/services">Ver precios de sesiones y programas</Link>
+                </div>
                 <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                     {/* Free Plan */}
                     <div className="surface-card p-8 flex flex-col">
                         <div className="mb-6">
                             <h2 className="text-xl font-bold text-slate-900 mb-2">Plan Básico</h2>
                             <div className="flex items-baseline gap-1">
-                                <span className="text-4xl font-bold text-slate-900">$0</span>
+                                <span className="text-4xl font-bold text-slate-900">$0 MXN</span>
                                 <span className="text-slate-500 text-sm">/mes</span>
                             </div>
                             <p className="text-slate-500 mt-2 text-sm">
