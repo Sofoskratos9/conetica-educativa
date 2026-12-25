@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Plan from "./Plan";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { InteractivePreview } from "@/components/home/InteractivePreview";
@@ -51,7 +52,7 @@ export default function HomePage() {
       title: "Simulador EXANI-II & UAA",
       description:
         "Reactivos comentados paso a paso con porcentaje de aciertos y retroalimentación inmediata.",
-      href: "/dashboard/exani",
+      href: "https://exani.praxos.com.mx/?tab=tools",
       color: "text-[#5C7A4A]",
       bg: "bg-[#EEF2E6]",
     },
@@ -112,21 +113,21 @@ export default function HomePage() {
             >
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[var(--color-brand-600)]">
                 <ShieldCheck size={16} />
-                <span>Pensamiento aplicado a la vida real · NEFTALÍ</span>
+                <span>Praxos Educación / Conética</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--color-brand-900)]">
-                Piensa bien antes de <span className="sketch-underline">decidir</span>.
+                ¿Qué vas a estudiar <span className="sketch-underline">esta semana</span>?
               </h1>
 
               <p className="text-lg sm:text-xl text-[var(--color-text-muted)] leading-relaxed max-w-xl">
-                Diagnóstico académico, simuladores EXANI-II, orientación vocacional y consultoría filosófica para estudiantes, familias e instituciones. Sin falsas promesas: método, calma y honestidad.
+                Explora carreras, practica el EXANI-II o recupera una materia. Organiza tres sesiones y termina con una evidencia de tu avance.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-2">
-                <Link href="/auth/register">
+                <Link href="#ruta">
                   <Button size="lg">
-                    Crear cuenta gratuita
+                    Crear mi plan semanal
                     <ArrowRight size={18} className="ml-2" />
                   </Button>
                 </Link>
@@ -137,7 +138,7 @@ export default function HomePage() {
                 </Link>
                 <a href={NEFTALI_CAL_COM_URL} target="_blank" rel="noopener noreferrer">
                   <Button variant="outline" size="lg">
-                    Agendar sesión NEFTALÍ · $400
+                    Agendar sesión Praxos · $400
                   </Button>
                 </a>
               </div>
@@ -165,20 +166,20 @@ export default function HomePage() {
               transition={{ duration: 0.55, delay: 0.1 }}
               className="lg:col-span-6"
             >
-              <div className="relative rounded-[12px] overflow-hidden border-2 border-[#14532D] shadow-lg bg-[#FBF8F1]">
+              <div className="relative rounded-[12px] overflow-hidden border-2 border-[#293548] shadow-lg bg-[#111622]">
                 <img
                   src="/images/neftali/heroe-decision.png"
                   alt="Ilustración dibujada a mano: un joven de pelo rizado y suéter verde oscuro piensa ante un camino que se bifurca"
                   className="w-full h-auto object-cover"
                 />
-                <div className="p-5 bg-[#EFE7D8] border-t-2 border-[#14532D] flex flex-wrap items-center justify-between gap-4">
+                <div className="p-5 bg-[#161D2C] border-t-2 border-[#293548] flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-[var(--color-brand-50)] text-[var(--color-brand-600)] flex items-center justify-center">
                       <BarChart3 size={20} />
                     </div>
                     <div>
                       <div className="text-sm font-bold text-[var(--color-brand-900)]">Simulador EXANI-II &amp; Perfil RIASEC</div>
-                      <div className="text-xs text-[var(--color-text-muted)]">Alineado a guías de CENEVAL y SEP</div>
+                      <div className="text-xs text-[var(--color-text-muted)]">Práctica independiente y orientación educativa</div>
                     </div>
                   </div>
                   <Link
@@ -193,7 +194,7 @@ export default function HomePage() {
           </div>
 
           {/* Stats Strip */}
-          <div className="mt-14 pt-10 border-t-[3px] border-[#14532D] grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="mt-14 pt-10 border-t-[3px] border-[#293548] grid grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat, i) => (
               <div key={i}>
                 <div className="text-2xl sm:text-3xl font-extrabold text-[var(--color-brand-900)] tracking-tight">
@@ -206,12 +207,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      <Plan />
       {/* Value Proposition */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#FBF8F1] border-b border-[#EFE7D8]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#111622] border-b border-[#293548]">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-12 gap-10 items-center mb-14">
             <div className="lg:col-span-5">
-              <div className="rounded-[12px] overflow-hidden border-2 border-[#14532D] shadow-lg">
+              <div className="rounded-[12px] overflow-hidden border-2 border-[#293548] shadow-lg">
                 <img
                   src="/images/neftali/libro-pregunta.png"
                   alt="Ilustración dibujada a mano: un joven con un libro abierto y una nube de pensamiento"
@@ -277,7 +279,7 @@ export default function HomePage() {
             </div>
             <Link href="/auth/register">
               <Button variant="outline" className="gap-2">
-                Crear cuenta gratuita <ArrowRight size={16} />
+                Crear mi plan semanal <ArrowRight size={16} />
               </Button>
             </Link>
           </div>
@@ -287,7 +289,7 @@ export default function HomePage() {
               <Link key={i} href={mod.href} className="group">
                 <div className="surface-card rounded-2xl p-7 h-full flex flex-col">
                   {"image" in mod && mod.image ? (
-                    <div className="w-16 h-16 rounded-[12px] overflow-hidden border-2 border-[#14532D] mb-5">
+                    <div className="w-16 h-16 rounded-[12px] overflow-hidden border-2 border-[#293548] mb-5">
                       <img
                         src={mod.image}
                         alt={mod.imageAlt}
@@ -320,10 +322,10 @@ export default function HomePage() {
       <InteractivePreview />
 
       {/* Schools / Institutional Showcase */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#FBF8F1] border-y border-[#EFE7D8]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#111622] border-y border-[#293548]">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <div className="rounded-[12px] overflow-hidden border-2 border-[#14532D] shadow-lg">
+            <div className="rounded-[12px] overflow-hidden border-2 border-[#293548] shadow-lg">
               <img
                 src="/images/neftali/farol.png"
                 alt="Ilustración dibujada a mano: un joven con un farol en un sendero, símbolo de claridad"
@@ -367,12 +369,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Cinco diálogos NEFTALÍ */}
+      {/* Cinco diálogos Praxos */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <div className="text-xs font-bold uppercase tracking-widest text-[var(--color-accent-600)] mb-3">
-              Consultoría filosófica NEFTALÍ
+              Consultoría filosófica Praxos
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-brand-900)] mb-3">
               Cinco diálogos para pensar tu vida
@@ -396,7 +398,7 @@ export default function HomePage() {
             <img
               src="/images/neftali/conversacion.png"
               alt="Ilustración dibujada a mano: dos personas conversando con calma, con tazas en la mesa"
-              className="w-full h-auto object-cover border-b-2 border-[#14532D]"
+              className="w-full h-auto object-cover border-b-2 border-[#293548]"
             />
             <div className="p-7">
             <div className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-1">
@@ -419,7 +421,7 @@ export default function HomePage() {
       </section>
 
       {/* Premium CTA — sección alterna crema profunda, texto verde. */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#EFE7D8]">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#161D2C]">
         <div className="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 items-center">
           <div className="md:col-span-7 space-y-5">
             <div className="text-xs font-bold uppercase tracking-widest text-[var(--color-brand-600)]">
@@ -445,7 +447,7 @@ export default function HomePage() {
               ))}
             </ul>
             <p className="text-sm text-[var(--color-text-muted)] pt-2">
-              ¿Tu duda no es académica sino de vida? La sesión de consultoría filosófica NEFTALÍ es aparte: 60 min, $400 MXN IVA incluido, pago anticipado.{" "}
+              ¿Tu duda no es académica sino de vida? La sesión de consultoría filosófica Praxos es aparte: 60 min, $400 MXN IVA incluido, pago anticipado.{" "}
               <a href={NEFTALI_CAL_COM_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--color-brand-700)] underline underline-offset-2">
                 Agenda aquí
               </a>
@@ -454,7 +456,7 @@ export default function HomePage() {
           </div>
 
           <div className="md:col-span-5">
-            <div className="bg-[#FBF8F1] text-slate-900 rounded-[12px] border-2 border-[#14532D] p-8 shadow-xl text-center">
+            <div className="bg-[#111622] text-slate-900 rounded-[12px] border-2 border-[#293548] p-8 shadow-xl text-center">
               <div className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">
                 Membresía Mensual
               </div>

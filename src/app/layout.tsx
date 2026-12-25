@@ -18,16 +18,16 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://conetica-educativa.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://conetica.praxos.com.mx";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "PRAXOS · MENTORALIS — Conética Educativa",
-    template: "%s | PRAXOS · MENTORALIS",
+    default: "PRAXOS · EDUCACIÓN — Conética Educativa",
+    template: "%s | PRAXOS · EDUCACIÓN",
   },
   description:
-    "PRAXOS · MENTORALIS — Conética Educativa: diagnóstico académico, preparación EXANI-II UAA, orientación vocacional y acompañamiento formativo con rigor conceptual.",
+    "PRAXOS · EDUCACIÓN — Conética Educativa: diagnóstico académico, preparación EXANI-II UAA, orientación vocacional y acompañamiento formativo con rigor conceptual.",
   keywords: [
     "Conética Educativa",
     "EXANI-II",
@@ -35,17 +35,17 @@ export const metadata: Metadata = {
     "Orientación Vocacional RIASEC",
     "Técnicas de estudio",
     "Consultoría filosófica",
-    "NEFTALÍ",
+    "Praxos",
     "Aguascalientes",
   ],
   openGraph: {
     type: "website",
     locale: "es_MX",
     url: SITE_URL,
-    siteName: "PRAXOS · MENTORALIS — Conética Educativa",
-    title: "PRAXOS · MENTORALIS — Conética Educativa",
+    siteName: "PRAXOS · EDUCACIÓN — Conética Educativa",
+    title: "PRAXOS · EDUCACIÓN — Conética Educativa",
     description:
-      "Diagnóstico académico, simuladores EXANI-II, orientación vocacional y consultoría filosófica NEFTALÍ para estudiantes, familias y escuelas.",
+      "Diagnóstico académico, simuladores EXANI-II, orientación vocacional y consultoría filosófica Praxos para estudiantes, familias y escuelas.",
     images: [
       {
         url: "/images/neftali/heroe-decision.png",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Conética Educativa | Pensamiento aplicado a la vida real",
     description:
-      "Diagnóstico académico, simuladores EXANI-II, orientación vocacional y consultoría filosófica NEFTALÍ.",
+      "Diagnóstico académico, simuladores EXANI-II, orientación vocacional y consultoría filosófica Praxos.",
     images: ["/images/neftali/heroe-decision.png"],
   },
 };
