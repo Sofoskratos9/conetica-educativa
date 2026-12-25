@@ -87,7 +87,7 @@ export default function RegisterPage() {
                             Crea tu cuenta gratuita
                         </h1>
                         <p className="mt-2 text-[var(--color-text-muted)]">
-                            Comienza tu evaluación y plan de estudio con método.
+                            Sin tarjeta ni suscripción automática. <Link href="/pricing" className="text-sky-300 underline">Comparar planes y precios</Link>
                         </p>
                     </div>
 
@@ -138,6 +138,11 @@ export default function RegisterPage() {
                         </button>
                     </div>
 
+                    <p role="status" className="px-access">
+                        {role==="student" ? "Al registrarte entras a tu panel personal: diagnóstico inicial, plan semanal, temporizador y seguimiento de avances. Crear tu cuenta no activa Premium." :
+                         role==="parent" ? "Entras al panel de familias. Para consultar el avance de un estudiante, su cuenta debe estar vinculada. El registro no da acceso a otros alumnos." :
+                         "Te llevaremos a la página para escuelas. No se crea una cuenta institucional ni se genera un cobro."}
+                    </p>
                     {role === "school" ? (
                         <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
                             <h3 className="font-bold text-slate-900">Convenios y Talleres para Escuelas</h3>
