@@ -14,7 +14,7 @@ export function Footer() {
                                 <Compass size={20} className="text-[#38BDF8]" />
                             </div>
                             <div className="leading-tight">
-                                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">PRAXOS · MENTORALIS</span>
+                                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">PRAXOS · EDUCACIÓN</span>
                                 <span className="font-bold text-base text-[#F8FAFC]">Conética Educativa</span>
                             </div>
                         </Link>
@@ -87,10 +87,10 @@ export function Footer() {
                     </div>
                 </div>
 
-                {/* Consultoría filosófica NEFTALÍ */}
+                {/* Consultoría filosófica Praxos */}
                 <div className="mt-12 pt-8 border-t border-white/10 text-center">
                     <p className="text-sm font-bold text-[#F8FAFC]">
-                        Consultoría filosófica NEFTALÍ · {NEFTALI_SESSION.name}
+                        Consultoría filosófica Praxos · {NEFTALI_SESSION.name}
                     </p>
                     <p className="text-sm text-[#94A3B8] mt-1">
                         {NEFTALI_SESSION.duration}, {NEFTALI_SESSION.priceLabel} {NEFTALI_SESSION.priceNote.toLowerCase()}. {NEFTALI_SESSION.cancellation}. {NEFTALI_SESSION.notTherapy}. {NEFTALI_SESSION.credentials}.{" "}
@@ -101,10 +101,10 @@ export function Footer() {
                 </div>
 
                 <div className="mt-8 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#94A3B8]">
-                    <p>© {new Date().getFullYear()} PRAXOS · MENTORALIS — Conética Educativa. Todos los derechos reservados.</p>
+                    <p>© {new Date().getFullYear()} PRAXOS · EDUCACIÓN — Conética Educativa. Todos los derechos reservados.</p>
                     <div className="flex flex-wrap items-center gap-4">
                         <a href="https://praxos.com.mx" target="_blank" rel="noopener noreferrer" className="text-[#7DD3FC] hover:underline">praxos.com.mx</a>
-                        <a href="https://lab.praxos.com.mx" target="_blank" rel="noopener noreferrer" className="text-[#7DD3FC] hover:underline">lab.praxos.com.mx</a>
+                        <a href="https://exani.praxos.com.mx/?tab=tools" target="_blank" rel="noopener noreferrer" className="text-[#7DD3FC] hover:underline">EXANI-II</a>
                         <span>Guías CENEVAL EXANI-II y SEP.</span>
                     </div>
                 </div>

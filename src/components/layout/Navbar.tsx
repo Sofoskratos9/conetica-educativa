@@ -39,7 +39,7 @@ export function Navbar() {
                         </div>
                         <div className="leading-tight">
                             <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">
-                                PRAXOS · MENTORALIS
+                                PRAXOS · EDUCACIÓN
                             </span>
                             <span className="font-bold text-base text-[#F8FAFC] tracking-tight">
                                 Conética Educativa
@@ -48,7 +48,7 @@ export function Navbar() {
                     </Link>
 
                     {/* Desktop Links */}
-                    <nav className="hidden md:flex items-center gap-1">
+                    <nav className="hidden xl:flex items-center gap-1">
                         {NAV_LINKS.map((link) => {
                             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
                             return (
@@ -75,24 +75,24 @@ export function Navbar() {
                             ← praxos.com.mx
                         </a>
                         <a
-                            href="https://lab.praxos.com.mx"
+                            href="https://exani.praxos.com.mx/?tab=tools"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-[#7DD3FC] hover:bg-white/5 transition-colors"
                         >
-                            Lab I+D
+                            EXANI-II
                         </a>
                     </nav>
 
                     {/* Actions */}
-                    <div className="hidden md:flex items-center gap-3">
+                    <div className="hidden xl:flex items-center gap-3">
                         <a
                             href="https://cal.com/miguel-neftali-lopez-wnkrwr/consultoria"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-3.5 py-2 text-sm font-semibold text-[var(--color-accent-600)] hover:text-[var(--color-brand-700)] transition-colors"
                         >
-                            Sesión NEFTALÍ · $400
+                            Sesión Praxos · $400
                         </a>
                         {user ? (
                             <Link href={getRedirectPath(user.role)}>
@@ -123,7 +123,7 @@ export function Navbar() {
                     <button
                         type="button"
                         onClick={() => setMobileOpen(!mobileOpen)}
-                        className="md:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10"
+                        className="xl:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10"
                         aria-label="Abrir menú de navegación"
                     >
                         {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -133,7 +133,7 @@ export function Navbar() {
 
             {/* Mobile drawer */}
             {mobileOpen && (
-                <div className="md:hidden bg-[#111622] border-t border-white/10 px-4 py-4 space-y-2 shadow-lg">
+                <div className="xl:hidden bg-[#111622] border-t border-white/10 px-4 py-4 space-y-2 shadow-lg">
                     {NAV_LINKS.map((link) => (
                         <Link
                             key={link.href}
@@ -155,12 +155,12 @@ export function Navbar() {
                         </a>
                         <span className="text-slate-600">·</span>
                         <a
-                            href="https://lab.praxos.com.mx"
+                            href="https://exani.praxos.com.mx/?tab=tools"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-xs font-medium text-[#7DD3FC] hover:underline"
                         >
-                            lab.praxos.com.mx
+                            EXANI-II
                         </a>
                     </div>
                     <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
@@ -171,7 +171,7 @@ export function Navbar() {
                             onClick={() => setMobileOpen(false)}
                             className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-[var(--color-accent-600)] hover:bg-slate-50"
                         >
-                            Sesión NEFTALÍ · $400
+                            Sesión Praxos · $400
                         </a>
                         {user ? (
                             <Link href={getRedirectPath(user.role)} onClick={() => setMobileOpen(false)}>
