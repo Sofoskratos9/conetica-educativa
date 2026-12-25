@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { EXANI_QUESTIONS, type ExaniArea, type ExaniQuestion } from "@/lib/exani-data";
+import type { ExaniArea, ExaniQuestion } from "@/lib/exani-data";
 import { UAA_CAREERS, EXAM_SOURCES_INFO, getUaaCycleContext } from "@/lib/exam-cycle";
 import { Button } from "@/components/ui/Button";
 import {
@@ -28,7 +28,9 @@ const AREAS: ("Todas" | ExaniArea)[] = [
 export default function ExaniSimulatorPage() {
     const cycle = getUaaCycleContext();
     const [activeTab, setActiveTab] = useState<"simulator" | "calculator">("simulator");
-    const [bank, setBank] = useState<ExaniQuestion[]>(EXANI_QUESTIONS);
+    const [bank,setBank]=useState<ExaniQuestion[]>([]);
+    const [preview,setPreview]=useState(false);
+    const [loadError,setLoadError]=useState(false);
     const [selectedArea, setSelectedArea] = useState<"Todas" | ExaniArea>("Todas");
     const [practiceMode, setPracticeMode] = useState<"full" | "sprint10">("sprint10");
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -46,14 +48,15 @@ export default function ExaniSimulatorPage() {
     const [bachPromedio, setBachPromedio] = useState<number>(8.8);
 
     useEffect(() => {
-        fetch("/api/questions")
+        fetch("/api/questions",{cache:"no-store"})
             .then((r) => (r.ok ? r.json() : null))
             .then((data) => {
                 if (Array.isArray(data?.questions) && data.questions.length > 0) {
                     setBank(data.questions);
-                }
+                    setPreview(Boolean(data.preview));
+                } else setLoadError(true);
             })
-            .catch(() => {});
+            .catch(() => setLoadError(true));
     }, []);
 
     const questions = useMemo(() => {
@@ -163,6 +166,8 @@ export default function ExaniSimulatorPage() {
         ((estimatedCeneval - 700) / 600) * 70 + (bachPromedio / 10) * 30
     );
 
+    if(loadError)return <section className="px-access">No se pudo validar el acceso. No vuelvas a pagar. <button onClick={()=>window.location.reload()}>Reintentar</button></section>;
+    if(!bank.length)return <p role="status">Consultando tu acceso…</p>;
     if (finished) {
         const correctCount = questions.filter((q) => answers[q.id] === q.correctIndex).length;
         const pct = Math.round((correctCount / questions.length) * 100);
@@ -220,7 +225,8 @@ export default function ExaniSimulatorPage() {
                         Simulador EXANI-II y referencia UAA
                     </h1>
                     <p className="text-slate-600 mt-1 text-sm">
-                        Banco completo de {bank.length} reactivos comentados (creados para practicar y personalizados por tu tutor).
+                        {preview?'Muestra gratuita de cuatro áreas. El banco completo está incluido en Premium y Preparación EXANI-II.':'Banco de '+bank.length+' reactivos comentados.'}
+                        {preview && <a className="block underline text-sky-300" href="https://exani.praxos.com.mx/">Practicar una lectura completa sin costo</a>}
                     </p>
                 </div>
             </div>
@@ -401,7 +407,7 @@ export default function ExaniSimulatorPage() {
                                             : "text-slate-600"
                                     }`}
                                 >
-                                    <Zap size={12} /> Sprint (10)
+                                    <Zap size={12} /> Sprint ({Math.min(10,bank.length)})
                                 </button>
                                 <button
                                     type="button"
